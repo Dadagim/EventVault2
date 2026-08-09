@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+/* src/index.css */
+@theme {
+  --color-primary: #4f46e5;        /* indigo-600 */
+  --color-primary-dark: #3730a3;   /* indigo-800 */
+  --color-surface: #ffffff;
+  --color-muted: #f8fafc;
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --radius-card: 1rem;
+  --shadow-card: 0 4px 12px rgb(0 0 0 / 0.08);
+}
+
+@layer base {
+  h2{
+    @apply leading-tight text-text font-semibold py-1;
+  }
+}
+@layer components {
+  .banner-skeleton{
+    @apply  w-full h-40;
+  }
+  .title-skeleton{
+    @apply h-4 w-3/4;
+  }
+  .circle-skeleton{
+    @apply h-10 w-full rounded-full;
+  }
+  .btn-primary {
+    @apply bg-primary py-2 px-4 border border-transparent rounded-md text-white font-semibold text-xs;
+  }
+  .btn-primary:hover,
+  .btn-primary:focus{
+    @apply bg-primary-dark py-2 px-4;
+  }
+  .bt-outline {
+    @apply py-2 px-4 rounded-md text-primary font-semibold text-xs border border-primary;
+  }
+  .btn-ghost{
+    @apply py-2 px-4 rounded-md bg-primary-dark text-white hover:text-black  hover:bg-indigo-50 font-semibold text-xs border ;
+  }
+
+  .banner{
+    @apply w-full h-full object-center object-cover rounded-lg;
+  }
+}
