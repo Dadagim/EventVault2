@@ -1,6 +1,7 @@
 import {useState, useContext, createContext} from "react";
 import {api} from "../api/client.js";
 import { useLocalStorage} from "./useLocalStorage.js";
+import {useNavigate} from "react-router-dom";
 
 
 const AuthContext = createContext(null)
@@ -12,22 +13,20 @@ export const AuthContextProvider = ({children}) => {
     const [refresh, setRefresh] = useLocalStorage('refresh', null);
 
 
-
-    // log in function done  flexibly
+    // log in
     async function login({email, password}) {
-        const res = await api.post("login", {email, password});
+        const res = await api.post("/api/auth/token/", {email, password});
         setAccess(res.data.access);
         setRefresh(res.data.refresh);
-
-        const me = await api.get('auth/user/me/')
-        setUser(res.data);
+        const me = await api.get('/users/auth/me/');
+        setUser(me.data);
+        return me.data;
     }
 
     // register
     async function register(data) {
-        const res = await api.post("/user/register/", data);
-        setUser(res.data);
-        login({email: data.email, password: data.password})
+        await api.post("/users/auth/register/", data);
+        await login({email: data.email, password: data.password});
     }
 
 

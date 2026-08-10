@@ -8,7 +8,7 @@ export function useLocalStorage(key, initialValue) {
 
     const setStoredValue = (newValue) => {
         setValue(newValue);
-        localStorage.setItem(key, JSON.stringify(newValue));
+        localStorage.setItem(key,newValue);
     };
 
     return [value, setStoredValue];

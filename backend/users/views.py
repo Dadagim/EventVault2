@@ -13,7 +13,7 @@ class RegisterView(generics.CreateAPIView):
 class MeView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
-    def get(self):
+    def get(self, *args, **kwargs):
         user = self.request.user
         serializer = UserSerializer(user)
         return Response(serializer.data)

@@ -11,7 +11,7 @@ export default function AuthForm() {
     const [mode, setMode] = useState('login');
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
-    const { login, register, errors } = useForm();
+    const { login, register, errors } = useAuth();
     const { values, handleChange, setValues } = useForm({ email: '', password: '' , first_name: '', last_name: '', });
     const navigate = useNavigate();
     const isLogin = mode === 'login';
@@ -24,12 +24,13 @@ export default function AuthForm() {
             if (mode === 'login'){
                 await login({email: values.email, password: values.password});
                 navigate('/');
+                
             }else{
                 await register(values);
                 navigate('/');
             }
         }catch(err){
-            setError(err);
+            setError(err.response?.data?.detail || 'Something went wrong');
 
         }finally {
             setLoading(false);
